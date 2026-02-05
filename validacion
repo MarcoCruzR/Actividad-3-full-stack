@@ -1,0 +1,71 @@
+function validarTarea(req, res, next) {
+    const { titulo, descripcion } = req.body;
+    
+    if (!titulo || typeof titulo !== 'string' || titulo.trim() === '') {
+        return res.status(400).json({ 
+            error: 'El título es requerido y debe ser un texto válido' 
+        });
+    }
+    
+    if (!descripcion || typeof descripcion !== 'string' || descripcion.trim() === '') {
+        return res.status(400).json({ 
+            error: 'La descripción es requerida y debe ser un texto válido' 
+        });
+    }
+    
+    if (titulo.length > 100) {
+        return res.status(400).json({ 
+            error: 'El título no puede exceder 100 caracteres' 
+        });
+    }
+    
+    if (descripcion.length > 500) {
+        return res.status(400).json({ 
+            error: 'La descripción no puede exceder 500 caracteres' 
+        });
+    }
+    
+    next();
+}
+
+function validarRegistro(req, res, next) {
+    const { nombre, email, password } = req.body;
+    
+    if (!nombre || typeof nombre !== 'string' || nombre.trim() === '') {
+        return res.status(400).json({ 
+            error: 'El nombre es requerido' 
+        });
+    }
+    
+    if (!email || typeof email !== 'string' || !email.includes('@')) {
+        return res.status(400).json({ 
+            error: 'Email inválido' 
+        });
+    }
+    
+    if (!password || typeof password !== 'string' || password.length < 6) {
+        return res.status(400).json({ 
+            error: 'La contraseña debe tener al menos 6 caracteres' 
+        });
+    }
+    
+    next();
+}
+
+function validarLogin(req, res, next) {
+    const { email, password } = req.body;
+    
+    if (!email || !password) {
+        return res.status(400).json({ 
+            error: 'Email y contraseña son requeridos' 
+        });
+    }
+    
+    next();
+}
+
+module.exports = {
+    validarTarea,
+    validarRegistro,
+    validarLogin
+};

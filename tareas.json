@@ -1,0 +1,12 @@
+{
+  "tareas": [],
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Marco",
+      "email": "marco@gmail.com",
+      "password": "$2b$10$rVFv9InbOkt5B1Rvmjx/Lu80QqEcn.eHXPGdYPeSqmLHUFh8dwU.q",
+      "fechaRegistro": "2026-02-05T00:30:52.029Z"
+    }
+  ]
+}

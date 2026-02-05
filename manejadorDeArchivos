@@ -1,0 +1,51 @@
+const fs = require('fs').promises;
+const path = require('path');
+
+const ARCHIVO_DATOS = path.join(__dirname, 'tareas.json');
+
+async function leerDatos() {
+    try {
+        const datos = await fs.readFile(ARCHIVO_DATOS, 'utf8');
+        return JSON.parse(datos);
+    } catch (error) {
+        if (error.code === 'ENOENT') {
+            const datosIniciales = { tareas: [], usuarios: [] };
+            await fs.writeFile(ARCHIVO_DATOS, JSON.stringify(datosIniciales, null, 2));
+            return datosIniciales;
+        }
+        throw error;
+    }
+}
+
+async function guardarDatos(datos) {
+    await fs.writeFile(ARCHIVO_DATOS, JSON.stringify(datos, null, 2));
+}
+
+async function obtenerTareas() {
+    const datos = await leerDatos();
+    return datos.tareas;
+}
+
+async function guardarTareas(tareas) {
+    const datos = await leerDatos();
+    datos.tareas = tareas;
+    await guardarDatos(datos);
+}
+
+async function obtenerUsuarios() {
+    const datos = await leerDatos();
+    return datos.usuarios;
+}
+
+async function guardarUsuarios(usuarios) {
+    const datos = await leerDatos();
+    datos.usuarios = usuarios;
+    await guardarDatos(datos);
+}
+
+module.exports = {
+    obtenerTareas,
+    guardarTareas,
+    obtenerUsuarios,
+    guardarUsuarios
+};
